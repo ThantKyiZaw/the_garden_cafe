@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Garden Café - Contact</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">The Garden Café</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="gallery.html">Gallery</a> 
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="contact.html" class="cta-button">Book a Table</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1>Contact Us</h1>
+        <div class="contact-layout">
+            
+            <div class="contact-info">
+                <div class="info-card">
+                    <h3>Address</h3>
+                    <p>42 King Street<br>Covent Garden, London<br>WC2E 8JT, UK</p>
+                    
+                    <h3>Phone & Email</h3>
+                    <p>+44 20 7946 0958</p>
+                    <p>info@thegardencafe.co.uk</p>
+
+                    <h3>Hours</h3>
+                    <p>Mon-Thu: 9:00 AM - 11:00 PM</p>
+                    <p>Fri-Sat: 9:00 AM - 1:00 AM</p>
+                    <p>Sun: 10:00 AM - 11:00 PM</p>
+                </div>
+            </div>
+
+            <div class="reservation-form">
+                <h2>Make a Reservation</h2>
+                <form id="reservationForm">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" placeholder="Your Name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="Your Email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" placeholder="Your Phone Number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="guests">Guests</label>
+                        <input type="number" id="guests" min="1" value="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message (Optional)</label>
+                        <textarea id="message" rows="4"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">Submit Reservation</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 The Garden Café. All rights reserved.
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

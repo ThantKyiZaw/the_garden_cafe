@@ -1,0 +1,520 @@
+/* style.css */
+
+/* --- General Reset and Typography --- */
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f9f9f9;
+}
+
+/* --- Header and Navigation --- */
+header {
+    background-color: #fff;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* Sticky header so it stays at the top */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #2c5e2e; /* Dark Garden Green */
+    letter-spacing: -0.5px;
+    cursor: pointer;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    margin: 0 15px;
+    font-weight: 500;
+    position: relative; /* Needed for the underline animation */
+    transition: color 0.3s ease;
+}
+
+/* Navigation Underline Animation */
+nav a:not(.cta-button)::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: #2c5e2e;
+    transition: width 0.3s ease;
+}
+
+nav a:not(.cta-button):hover::after {
+    width: 100%;
+}
+
+nav a:not(.cta-button):hover {
+    color: #2c5e2e;
+}
+
+/* Specific style for the "Book a Table" button in nav */
+nav a.cta-button {
+    background-color: #2c5e2e;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 50px; /* Pill shape */
+    box-shadow: 0 4px 6px rgba(44, 94, 46, 0.2);
+    transition: all 0.3s ease;
+}
+
+/* --- Hero Section (Home) --- */
+.hero {
+    /* Replace the gradient with a background image */
+    /* Using a high-quality café interior image */
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+    
+    background-size: cover;       /* Ensures image covers the whole area */
+    background-position: center;  /* Centers the photo */
+    background-attachment: fixed; /* Optional: adds a parallax scrolling effect */
+    
+    text-align: center;
+    padding: 120px 20px;
+    border-bottom: 1px solid #dcdcdc;
+    color: white; /* Change text to white so it's readable over the image */
+}
+
+.hero h1 {
+    font-size: 4rem;
+    margin-bottom: 15px;
+    color: #ffffff; /* Pure white for the café name */
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7); /* Adds shadow to make text pop */
+}
+
+.hero p {
+    font-size: 1.4rem;
+    margin-bottom: 40px;
+    color: #f0f0f0;
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
+}
+/* --- Buttons --- */
+.btn {
+    display: inline-block;
+    background-color: #2c5e2e;
+    color: white;
+    padding: 15px 35px;
+    text-decoration: none;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(44, 94, 46, 0.3);
+    transition: all 0.3s ease; /* Smooth transition handled by CSS mostly */
+}
+
+/* JavaScript Hover Class (Requested Feature) */
+/* This class is added by your script.js */
+.btn-hover-js {
+    background-color: #1a3c1b !important;
+    transform: translateY(-3px) scale(1.02); /* Lift up slightly */
+    box-shadow: 0 8px 20px rgba(44, 94, 46, 0.4) !important;
+}
+
+/* --- Layout & Containers --- */
+.container {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.welcome-section {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.welcome-section h2 {
+    font-size: 2.5rem;
+    color: #2c5e2e;
+    margin-bottom: 20px;
+}
+
+/* --- Cards (Info & Menu) --- */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.info-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    border: 1px solid #eee;
+    
+    /* Animation properties */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover Effect for Info Cards */
+.info-card:hover {
+    transform: translateY(-5px); /* Moves card up */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1); /* Adds deeper shadow */
+    border-color: #c8e6c9;
+}
+
+.info-card h3 {
+    color: #2c5e2e;
+    border-bottom: 2px solid #e8f5e9;
+    padding-bottom: 15px;
+    margin-top: 0;
+}
+
+/* --- Menu Specific Styles --- */
+.menu-category h2 {
+    border-bottom: 3px solid #2c5e2e;
+    display: inline-block;
+    padding-bottom: 5px;
+    margin-bottom: 30px;
+    color: #2c5e2e;
+}
+
+.menu-item {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 6px solid #2c5e2e;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    
+    /* Animation properties */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover Effect for Menu Items */
+.menu-item:hover {
+    transform: scale(1.02); /* Grows slightly */
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    background-color: #fcfdfc;
+}
+
+.item-details h4 {
+    margin: 0 0 8px 0;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.item-price {
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: #2c5e2e;
+    background-color: #e8f5e9;
+    padding: 5px 15px;
+    border-radius: 20px;
+}
+
+/* --- Forms (Contact/Reservation) --- */
+.contact-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+}
+
+.contact-info, .reservation-form {
+    flex: 1;
+    min-width: 300px;
+}
+
+.reservation-form {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #444;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e1e1e1;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box; /* Ensures padding doesn't affect width */
+}
+
+/* Input Focus Effect (Glow) */
+.form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: #2c5e2e;
+    box-shadow: 0 0 0 4px rgba(44, 94, 46, 0.1); /* Soft green glow ring */
+}
+
+/* --- Footer --- */
+footer {
+    background-color: #1a1a1a;
+    color: #aaa;
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 80px;
+    font-size: 0.9rem;
+}
+/* About Page Styles */
+.about-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.story-section, .values-section, .team-section {
+    margin-bottom: 60px;
+}
+
+.values-grid, .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.value-card, .team-member {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.value-card:hover, .team-member:hover {
+    transform: translateY(-5px);
+}
+
+.team-member .role {
+    color: #2c5e2e;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 40px;
+}
+
+/* --- ADDITIONS FOR ABOUT & GALLERY PAGES --- */
+
+/* Team Grid (About Page) */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.team-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+}
+
+.team-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.team-info {
+    padding: 20px;
+}
+
+.team-info h3 {
+    margin: 0;
+    color: #2c5e2e;
+}
+
+.team-info span {
+    display: block;
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    font-style: italic;
+}
+
+/* Gallery Grid */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 15px;
+}
+
+.gallery-item {
+    overflow: hidden;
+    border-radius: 8px;
+    height: 250px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1); /* Zoom effect on hover */
+}
+
+/* Lightbox (Popup) Styles */
+.lightbox {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 2000;
+    padding-top: 60px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.9); /* Black w/ opacity */
+}
+
+.lightbox-content {
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 900px;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 5px;
+    animation-name: zoom;
+    animation-duration: 0.3s;
+}
+
+@keyframes zoom {
+    from {transform:scale(0)} 
+    to {transform:scale(1)}
+}
+
+.close-lightbox {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.close-lightbox:hover {
+    color: #bbb;
+}
+/* --- STORY SECTION (Text + Image) --- */
+
+.story-split {
+    display: flex;
+    align-items: center; /* Vertically center the text with the image */
+    gap: 50px;           /* Space between text and image */
+    text-align: left;    /* Ensure text is aligned left, not center */
+}
+
+.story-text {
+    flex: 1; /* Takes up 50% of the space */
+}
+
+.story-image {
+    flex: 1; /* Takes up 50% of the space */
+}
+
+.story-image img {
+    width: 100%;
+    border-radius: 15px; /* Rounded corners */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15); /* Nice shadow effect */
+    transition: transform 0.3s ease;
+}
+
+.story-image img:hover {
+    transform: scale(1.02); /* Slight zoom on hover */
+}
+
+/* Mobile Responsive: Stack them on small screens */
+@media (max-width: 768px) {
+    .story-split {
+        flex-direction: column; /* Stack vertically */
+    }
+    
+    .story-image {
+        width: 100%;
+    }
+}
+/* --- STORY BACKGROUND SECTION (Text over Image) --- */
+
+.story-background-section {
+    /* The Background Image */
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                url('https://images.unsplash.com/photo-1507048331197-7d4ac70811cf?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+    
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* This makes the image stay still while you scroll */
+    
+    /* Spacing and Alignment */
+    padding: 100px 20px;
+    text-align: center;
+    color: white; /* Text color white */
+}
+
+.content-wrapper {
+    max-width: 800px; /* Keeps the text from getting too wide to read */
+    margin: 0 auto;   /* Centers the text block */
+}
+
+.story-background-section h2 {
+    font-size: 3rem;
+    margin-bottom: 30px;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    border-bottom: 2px solid #2c5e2e; /* Optional: Adds a green underline */
+    display: inline-block;
+    padding-bottom: 10px;
+}
+
+.story-background-section p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #f0f0f0;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
